@@ -1,7 +1,7 @@
 Copy from here and paste into https://editor.swagger.io/ to view.
 
 ```yml
-openapi: 3.0.1
+openapi: 3.0.3
 info:
   title: CSM backend API
   version: 1.0.0
@@ -311,4 +311,15 @@ components:
       properties:
         name:
           type: string
+  securitySchemes:
+    csm_auth:
+      type: oauth2
+      flows:
+        implicit:
+          authorizationUrl: 'http://localhost:5000/users/login/'
+          scopes: {}
+    api_key:
+      type: apiKey
+      name: api_key
+      in: header
 ```

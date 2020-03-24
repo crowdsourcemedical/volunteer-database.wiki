@@ -9,3 +9,7 @@ Once the JWT is received by the client, it should be included in all future call
 ## Password storage
 
 Passwords are stored in a [salted](https://en.wikipedia.org/wiki/Salt_(cryptography)) and [hashed](https://en.wikipedia.org/wiki/Cryptographic_hash_function) form via the [bcrypt](https://en.wikipedia.org/wiki/Bcrypt) library, making knowing what the user originally submitted for their password impossible. This adheres to industry security standards. When a login is attempted, the password from the login form is ran through the same cryptographic functions as the password from signup was, and then checked against the salted+hashed password from the database to check for a match. The password from the database cannot be un-hashed.
+
+## Password Reset
+
+Since passwords cannot be known to the server, all password reset forms should require the user to submit a new password. Once the new password has been verified, the password should be sent to the proper user update endpoint to be added to the database. A new password MUST be created and updated to that specific user as it's impossible to retrieve the user's existing password.
